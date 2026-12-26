@@ -1,0 +1,52 @@
+name: Report Broken Link or Outdated Info
+description: Flag a broken URL, updated deadline, duplicate entry, or correction in STEMCompass.
+title: "[Outdated] "
+labels: ["outdated-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep **STEMCompass** accurate! A bot will attach a review flag via pull request for maintainer verification.
+  - type: input
+    id: opp_id
+    attributes:
+      label: Opportunity ID
+      description: Pre-filled when launched from the app's "Report Outdated" button.
+      placeholder: e.g. cern-summer-student-programme-e76d199e
+    validations:
+      required: true
+  - type: input
+    id: opp_title
+    attributes:
+      label: Opportunity Title
+      placeholder: e.g. CERN Summer Student Programme
+    validations:
+      required: false
+  - type: dropdown
+    id: issue_kind
+    attributes:
+      label: Issue Category
+      options:
+        - Broken link
+        - Updated deadline
+        - Program closed/terminated
+        - Wrong location/eligibility
+        - Duplicate entry
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / Correction
+      placeholder: Describe what changed or provide corrected details.
+    validations:
+      required: true
+  - type: input
+    id: evidence_url
+    attributes:
+      label: Evidence URL
+      description: Official webpage confirming the change or current status.
+      placeholder: https://...
+    validations:
+      required: false

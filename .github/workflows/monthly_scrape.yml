@@ -1,0 +1,41 @@
+name: Monthly Data Refresh
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  scrape-and-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run full pipeline
+        run: |
+          python -m pipeline.run_pipeline --mode full --report-path /tmp/pipeline_report.md
+
+      - name: Validate updated dataset
+        run: |
+          python -m pipeline.schema data/opportunities.csv
+          python -m unittest discover -s tests -q
+
+      - name: Create reviewable pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/monthly-scrape
+          commit-message: "chore(data): monthly STEMCompass refresh"
+          title: "chore(data): monthly STEMCompass opportunity refresh"
+          body-path: /tmp/pipeline_report.md
+          labels: automated-pr,data-refresh
+          delete-branch: true
