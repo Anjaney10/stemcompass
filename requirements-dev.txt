@@ -1,0 +1,6 @@
+# Development, CI, and optional pipeline dependencies.
+# Core pipeline/ and src/ modules and unittest suite use Python stdlib only.
+pytest>=8.0
+PyYAML>=6.0
+# Optional (only for manual reference scraping via notion_scraper.py):
+# playwright>=1.45

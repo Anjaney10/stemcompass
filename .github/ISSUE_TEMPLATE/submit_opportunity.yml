@@ -1,0 +1,198 @@
+name: Submit STEM Opportunity
+description: Propose a new scholarship, fellowship, internship, PhD, or postdoc for STEMCompass.
+title: "[Submit] "
+labels: ["community-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to **STEMCompass**! A bot will validate your submission against `SCHEMA.md` and open a reviewable pull request.
+  - type: input
+    id: title
+    attributes:
+      label: Opportunity Title
+      placeholder: e.g. DAAD RISE Germany Research Internships
+    validations:
+      required: true
+  - type: input
+    id: institute
+    attributes:
+      label: Institute / Organization
+      placeholder: e.g. Max Planck Institute / DAAD
+    validations:
+      required: false
+  - type: input
+    id: url
+    attributes:
+      label: Official URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Opportunity Type
+      options:
+        - Internship
+        - PhD Scholarship
+        - Fellowship
+        - Scholarship
+        - Training/School
+        - Research Program
+        - Postdoc
+        - Course
+    validations:
+      required: true
+  - type: checkboxes
+    id: degree_levels
+    attributes:
+      label: Degree Levels
+      options:
+        - label: High School
+        - label: Undergrad
+        - label: Master's
+        - label: PhD
+        - label: Postdoc
+        - label: Any
+  - type: checkboxes
+    id: subjects
+    attributes:
+      label: STEM Subjects
+      options:
+        - label: Biology
+        - label: Chemistry
+        - label: Physics
+        - label: Mathematics
+        - label: Computer Science
+        - label: AI/ML
+        - label: Engineering
+        - label: Electrical/ECE
+        - label: Earth/Space
+        - label: Materials
+        - label: Biomedical
+        - label: Interdisciplinary
+        - label: Other
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - International
+        - National
+        - Global
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Onsite
+        - Online
+        - Hybrid
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: e.g. Germany, India, USA, Global, Multiple
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: City
+      placeholder: e.g. Munich (leave blank for Global / country-wide)
+    validations:
+      required: false
+  - type: input
+    id: deadline_date
+    attributes:
+      label: Deadline Date
+      description: Optional ISO date YYYY-MM-DD (leave blank if not announced yet)
+      placeholder: "2027-01-31"
+    validations:
+      required: false
+  - type: input
+    id: deadline_cycle
+    attributes:
+      label: Deadline Cycle
+      placeholder: e.g. Usually Nov-Dec, Rolling
+    validations:
+      required: false
+  - type: dropdown
+    id: deadline_status
+    attributes:
+      label: Deadline Status
+      options:
+        - unknown
+        - upcoming
+        - open
+        - rolling
+        - recurring_estimate
+        - closed
+    validations:
+      required: true
+  - type: input
+    id: stipend
+    attributes:
+      label: Stipend / Award
+      placeholder: e.g. EUR 992/month, Full funding
+    validations:
+      required: false
+  - type: input
+    id: funding_details
+    attributes:
+      label: Funding Details
+      placeholder: e.g. Tuition waiver + airfare + housing
+    validations:
+      required: false
+  - type: input
+    id: eligibility
+    attributes:
+      label: Eligibility
+      placeholder: e.g. International undergrad students in STEM
+    validations:
+      required: false
+  - type: input
+    id: timeline
+    attributes:
+      label: Program Timeline
+      placeholder: e.g. 8-12 weeks (May-Aug)
+    validations:
+      required: false
+  - type: dropdown
+    id: sop_required
+    attributes:
+      label: SOP Required
+      options:
+        - unknown
+        - yes
+        - no
+        - varies
+  - type: dropdown
+    id: lor_required
+    attributes:
+      label: LOR Required
+      options:
+        - unknown
+        - yes
+        - no
+        - varies
+  - type: dropdown
+    id: prof_acceptance_required
+    attributes:
+      label: Professor Acceptance Required
+      options:
+        - unknown
+        - yes
+        - no
+        - varies
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      placeholder: Brief factual summary of the opportunity.
+    validations:
+      required: false
